@@ -259,7 +259,7 @@ async def rename_file(file, sender, edit):
         for word, replace_word in replacements.items():
             original_file_name = original_file_name.replace(word, replace_word)
         
-        new_file_name = f'{original_file_name} {custom_rename_tag}.{file_extension}'
+        new_file_name = f'[{custom_rename_tag}]{original_file_name}.{file_extension}'
         
         os.rename(file, new_file_name)
         return new_file_name
@@ -267,3 +267,4 @@ async def rename_file(file, sender, edit):
         print(f"Rename error: {e}")
         return file
         
+
